@@ -1,0 +1,21 @@
+package com.example.EcomerceUribe.modelos.mapas;
+
+import com.example.EcomerceUribe.modelos.Cliente;
+import com.example.EcomerceUribe.modelos.DTOS.ClienteDTO;
+import com.example.EcomerceUribe.modelos.DTOS.EmpleadoDTO;
+import com.example.EcomerceUribe.modelos.Empleado;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+
+import java.util.List;
+
+@Mapper(componentModel = "spring")
+public interface IEmpleadoMapa {
+
+    @Mapping(source = "cargo", target = "cargo")
+    @Mapping(source = "salario", target = "salario")
+    @Mapping(source = "sede", target = "sede")
+    EmpleadoDTO convertir_empleado_a_empleadoDTO(Empleado empleado);
+    List<EmpleadoDTO> convertir_lista_a_listadtoempleado(List<Empleado> lista);
+
+}
